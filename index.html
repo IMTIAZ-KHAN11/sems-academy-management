@@ -9,26 +9,23 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f1f5f9;color:#172033}
 header{background:#2563eb;color:white;text-align:center;padding:20px}
-header h1{margin:0}
-.login{max-width:400px;margin:50px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 2px 12px #0002}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:7px}
+.login{max-width:400px;margin:50px auto;background:white;padding:25px;border-radius:12px}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:7px}
 button{padding:10px 15px;border:0;border-radius:7px;cursor:pointer;margin:3px}
 .blue{background:#2563eb;color:white}
 .green{background:#16a34a;color:white}
 .red{background:#dc2626;color:white}
-.gray{background:#64748b;color:white}
 nav{background:white;padding:12px;display:flex;flex-wrap:wrap;gap:5px}
 main{max-width:1200px;margin:auto;padding:20px}
 .page{display:none}
 .page.active{display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.card,.box{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 2px 8px #0001}
+.card,.box{background:white;padding:20px;border-radius:12px;margin:15px 0}
 .table{overflow-x:auto}
 table{width:100%;border-collapse:collapse;background:white}
 th,td{padding:10px;border:1px solid #ddd}
 th{background:#2563eb;color:white}
 #voucher{max-width:700px;margin:20px auto;background:white;padding:25px;border:2px solid #222}
-.vhead{text-align:center;border-bottom:2px solid #222;padding-bottom:10px}
 .row{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ddd}
 </style>
 </head>
@@ -43,7 +40,6 @@ th{background:#2563eb;color:white}
 </header>
 
 <div class="login">
-
 <h2>Login</h2>
 
 <input id="email" type="email" placeholder="Email">
@@ -52,11 +48,9 @@ th{background:#2563eb;color:white}
 <button class="blue" onclick="login()">Login</button>
 
 <p id="loginMsg"></p>
-
 </div>
 
 </div>
-
 
 <div id="app" style="display:none">
 
@@ -66,7 +60,6 @@ th{background:#2563eb;color:white}
 </header>
 
 <nav>
-
 <button onclick="show('dashboard')">Dashboard</button>
 <button onclick="show('add')">Add Student</button>
 <button onclick="show('students')">Student Data</button>
@@ -74,17 +67,14 @@ th{background:#2563eb;color:white}
 <button onclick="show('fees')">Fee Records</button>
 <button onclick="show('voucherPage')">Fee Voucher</button>
 <button class="red" onclick="logout()">Logout</button>
-
 </nav>
 
 <main>
 
 <section id="dashboard" class="page active">
-
 <h2>Dashboard</h2>
 
 <div class="cards">
-
 <div class="card">
 <h3>Total Students</h3>
 <h2 id="studentCount">0</h2>
@@ -99,9 +89,7 @@ th{background:#2563eb;color:white}
 <h3>Total Fee Records</h3>
 <h2 id="feeCount">0</h2>
 </div>
-
 </div>
-
 </section>
 
 
@@ -122,7 +110,6 @@ th{background:#2563eb;color:white}
 <button class="green" onclick="addStudent()">Save Student</button>
 
 </div>
-
 </section>
 
 
@@ -153,7 +140,6 @@ th{background:#2563eb;color:white}
 </table>
 
 </div>
-
 </section>
 
 
@@ -194,7 +180,6 @@ th{background:#2563eb;color:white}
 </table>
 
 </div>
-
 </section>
 
 
@@ -214,6 +199,9 @@ th{background:#2563eb;color:white}
 
 <label>Fee Paid</label>
 <input id="feePaid" type="number">
+
+<label>Remaining</label>
+<input id="feeRemaining" type="number" readonly>
 
 <label>Date</label>
 <input id="feeDate" type="date">
@@ -238,158 +226,3 @@ th{background:#2563eb;color:white}
 </thead>
 
 <tbody id="feeTable"></tbody>
-
-</table>
-
-</div>
-
-</section>
-
-
-<section id="voucherPage" class="page">
-
-<h2>Fee Voucher</h2>
-
-<div class="box">
-
-<select id="voucherStudent" onchange="loadVoucher()"></select>
-
-<input id="voucherMonth" type="month" onchange="loadVoucher()">
-
-</div>
-
-<div id="voucher">
-
-<div class="vhead">
-
-<h2>The Sems Academy</h2>
-<p>Smart Education Management System</p>
-<h3>FEE VOUCHER</h3>
-
-</div>
-
-<div class="row">
-<b>Student Name:</b>
-<span id="vName">-</span>
-</div>
-
-<div class="row">
-<b>Father Name:</b>
-<span id="vFather">-</span>
-</div>
-
-<div class="row">
-<b>Class:</b>
-<span id="vClass">-</span>
-</div>
-
-<div class="row">
-<b>Month:</b>
-<span id="vMonth">-</span>
-</div>
-
-<div class="row">
-<b>Monthly Fee:</b>
-<span id="vMonthly">0</span>
-</div>
-
-<div class="row">
-<b>Fee Paid:</b>
-<span id="vPaid">0</span>
-</div>
-
-<div class="row">
-<b>Remaining:</b>
-<span id="vRemaining">0</span>
-</div>
-
-<div class="row">
-<b>Date:</b>
-<span id="vDate">-</span>
-</div>
-
-<br>
-
-<button class="blue" onclick="window.print()">Print Voucher</button>
-
-</div>
-
-</section>
-
-</main>
-
-</div>
-
-
-<script>
-
-let students=JSON.parse(localStorage.getItem("students")||"[]");
-let results=JSON.parse(localStorage.getItem("results")||"[]");
-let fees=JSON.parse(localStorage.getItem("fees")||"[]");
-
-
-function login(){
-
-let email=document.getElementById("email").value.trim().toLowerCase();
-let password=document.getElementById("password").value.trim();
-
-if(email==="haramhy0311@gmail.com" && password==="sem@0311"){
-
-document.getElementById("loginPage").style.display="none";
-document.getElementById("app").style.display="block";
-
-loadAll();
-
-}else{
-
-document.getElementById("loginMsg").innerText="Wrong Email or Password";
-document.getElementById("loginMsg").style.color="red";
-
-}
-
-}
-
-
-function logout(){
-
-location.reload();
-
-}
-
-
-function show(page){
-
-document.querySelectorAll(".page").forEach(function(x){
-
-x.classList.remove("active");
-
-});
-
-document.getElementById(page).classList.add("active");
-
-loadOptions();
-
-}
-
-
-function addStudent(){
-
-let name=document.getElementById("sName").value.trim();
-
-if(!name){
-
-alert("Student Name is required");
-return;
-
-}
-
-let student={
-
-id:Date.now(),
-name:name,
-father:document.getElementById("sFather").value,
-className:document.getElementById("sClass").value,
-section:document.getElementById("sSection").value,
-roll:document.getElementById("sRoll").value,
-phone:document.getElementById("sPhone").value,
-address:document
