@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Sems Academy</title>
 
 <style>
@@ -13,11 +13,14 @@ header h1{margin:0}
 .login{max-width:400px;margin:50px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 2px 12px #0002}
 input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:7px}
 button{padding:10px 15px;border:0;border-radius:7px;cursor:pointer;margin:3px}
-.blue{background:#2563eb;color:white}.green{background:#16a34a;color:white}
-.red{background:#dc2626;color:white}.gray{background:#64748b;color:white}
+.blue{background:#2563eb;color:white}
+.green{background:#16a34a;color:white}
+.red{background:#dc2626;color:white}
+.gray{background:#64748b;color:white}
 nav{background:white;padding:12px;display:flex;flex-wrap:wrap;gap:5px}
 main{max-width:1200px;margin:auto;padding:20px}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
 .card,.box{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 2px 8px #0001}
 .table{overflow-x:auto}
@@ -27,11 +30,6 @@ th{background:#2563eb;color:white}
 #voucher{max-width:700px;margin:20px auto;background:white;padding:25px;border:2px solid #222}
 .vhead{text-align:center;border-bottom:2px solid #222;padding-bottom:10px}
 .row{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ddd}
-@media print{
-body *{visibility:hidden}
-#voucher,#voucher *{visibility:visible}
-#voucher{position:absolute;left:0;top:0;width:100%}
-}
 </style>
 </head>
 
@@ -45,6 +43,7 @@ body *{visibility:hidden}
 </header>
 
 <div class="login">
+
 <h2>Login</h2>
 
 <input id="email" type="email" placeholder="Email">
@@ -53,6 +52,7 @@ body *{visibility:hidden}
 <button class="blue" onclick="login()">Login</button>
 
 <p id="loginMsg"></p>
+
 </div>
 
 </div>
@@ -66,6 +66,7 @@ body *{visibility:hidden}
 </header>
 
 <nav>
+
 <button onclick="show('dashboard')">Dashboard</button>
 <button onclick="show('add')">Add Student</button>
 <button onclick="show('students')">Student Data</button>
@@ -73,11 +74,10 @@ body *{visibility:hidden}
 <button onclick="show('fees')">Fee Records</button>
 <button onclick="show('voucherPage')">Fee Voucher</button>
 <button class="red" onclick="logout()">Logout</button>
+
 </nav>
 
 <main>
-
-<!-- DASHBOARD -->
 
 <section id="dashboard" class="page active">
 
@@ -105,8 +105,6 @@ body *{visibility:hidden}
 </section>
 
 
-<!-- ADD STUDENT -->
-
 <section id="add" class="page">
 
 <h2>Add Student</h2>
@@ -121,4 +119,277 @@ body *{visibility:hidden}
 <input id="sPhone" placeholder="Phone Number">
 <input id="sAddress" placeholder="Address">
 
-<button
+<button class="green" onclick="addStudent()">Save Student</button>
+
+</div>
+
+</section>
+
+
+<section id="students" class="page">
+
+<h2>Student Data</h2>
+
+<input id="searchStudent" placeholder="Search Student" onkeyup="displayStudents()">
+
+<div class="table">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Father</th>
+<th>Class</th>
+<th>Section</th>
+<th>Roll No</th>
+<th>Phone</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<section id="results" class="page">
+
+<h2>Results</h2>
+
+<div class="box">
+
+<select id="resultStudent"></select>
+
+<input id="eng" type="number" placeholder="English">
+<input id="urdu" type="number" placeholder="Urdu">
+<input id="math" type="number" placeholder="Math">
+<input id="science" type="number" placeholder="Science">
+<input id="islamiat" type="number" placeholder="Islamiat">
+<input id="computer" type="number" placeholder="Computer">
+
+<button class="green" onclick="saveResult()">Save Result</button>
+
+</div>
+
+<div class="table">
+
+<table>
+
+<thead>
+<tr>
+<th>Student</th>
+<th>Total</th>
+<th>Percentage</th>
+<th>Grade</th>
+</tr>
+</thead>
+
+<tbody id="resultTable"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<section id="fees" class="page">
+
+<h2>Fee Records</h2>
+
+<div class="box">
+
+<select id="feeStudent"></select>
+
+<label>Month</label>
+<input id="feeMonth" type="month">
+
+<label>Monthly Fee</label>
+<input id="monthlyFee" type="number">
+
+<label>Fee Paid</label>
+<input id="feePaid" type="number">
+
+<label>Date</label>
+<input id="feeDate" type="date">
+
+<button class="green" onclick="saveFee()">Save Fee</button>
+
+</div>
+
+<div class="table">
+
+<table>
+
+<thead>
+<tr>
+<th>Student</th>
+<th>Month</th>
+<th>Monthly Fee</th>
+<th>Fee Paid</th>
+<th>Remaining</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody id="feeTable"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<section id="voucherPage" class="page">
+
+<h2>Fee Voucher</h2>
+
+<div class="box">
+
+<select id="voucherStudent" onchange="loadVoucher()"></select>
+
+<input id="voucherMonth" type="month" onchange="loadVoucher()">
+
+</div>
+
+<div id="voucher">
+
+<div class="vhead">
+
+<h2>The Sems Academy</h2>
+<p>Smart Education Management System</p>
+<h3>FEE VOUCHER</h3>
+
+</div>
+
+<div class="row">
+<b>Student Name:</b>
+<span id="vName">-</span>
+</div>
+
+<div class="row">
+<b>Father Name:</b>
+<span id="vFather">-</span>
+</div>
+
+<div class="row">
+<b>Class:</b>
+<span id="vClass">-</span>
+</div>
+
+<div class="row">
+<b>Month:</b>
+<span id="vMonth">-</span>
+</div>
+
+<div class="row">
+<b>Monthly Fee:</b>
+<span id="vMonthly">0</span>
+</div>
+
+<div class="row">
+<b>Fee Paid:</b>
+<span id="vPaid">0</span>
+</div>
+
+<div class="row">
+<b>Remaining:</b>
+<span id="vRemaining">0</span>
+</div>
+
+<div class="row">
+<b>Date:</b>
+<span id="vDate">-</span>
+</div>
+
+<br>
+
+<button class="blue" onclick="window.print()">Print Voucher</button>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<script>
+
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+let results=JSON.parse(localStorage.getItem("results")||"[]");
+let fees=JSON.parse(localStorage.getItem("fees")||"[]");
+
+
+function login(){
+
+let email=document.getElementById("email").value.trim().toLowerCase();
+let password=document.getElementById("password").value.trim();
+
+if(email==="haramhy0311@gmail.com" && password==="sem@0311"){
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("app").style.display="block";
+
+loadAll();
+
+}else{
+
+document.getElementById("loginMsg").innerText="Wrong Email or Password";
+document.getElementById("loginMsg").style.color="red";
+
+}
+
+}
+
+
+function logout(){
+
+location.reload();
+
+}
+
+
+function show(page){
+
+document.querySelectorAll(".page").forEach(function(x){
+
+x.classList.remove("active");
+
+});
+
+document.getElementById(page).classList.add("active");
+
+loadOptions();
+
+}
+
+
+function addStudent(){
+
+let name=document.getElementById("sName").value.trim();
+
+if(!name){
+
+alert("Student Name is required");
+return;
+
+}
+
+let student={
+
+id:Date.now(),
+name:name,
+father:document.getElementById("sFather").value,
+className:document.getElementById("sClass").value,
+section:document.getElementById("sSection").value,
+roll:document.getElementById("sRoll").value,
+phone:document.getElementById("sPhone").value,
+address:document
